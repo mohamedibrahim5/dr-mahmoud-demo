@@ -3,570 +3,426 @@
 <meta name="theme-color" content="#1A5C48">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="عيادة د. محمود">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap">
 
 <style>
-/* ── Layout: RTL single-column wizard, sticky header, card steps ── */
 :root {
-  --bg:       #F8F5F0;
+  --bg:       #F3EFE8;
   --surface:  #FFFFFF;
   --primary:  #1A5C48;
-  --primary-d:#124035;
-  --gold:     #B8922A;
-  --gold-l:   #F5EDD8;
-  --fg:       #1C1C1E;
-  --muted:    #6B7280;
-  --border:   #E5E0D8;
-  --red:      #C0392B;
+  --primary-d:#0E3D30;
+  --gold:     #B8921C;
+  --gold-l:   #FBF3DC;
+  --gold-btn: #C9A227;
+  --fg:       #1A1915;
+  --muted:    #7A7265;
+  --border:   #E0D9CF;
+  --danger:   #C0392B;
   --success:  #1A5C48;
-  --shadow:   0 2px 12px rgba(0,0,0,.08);
+  --info:     #1565C0;
+  --shadow:   0 2px 14px rgba(0,0,0,.09);
   --r:        14px;
   color-scheme: light;
 }
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --bg:      #0F1A17;
-    --surface: #1C2B25;
-    --primary: #2A8C6A;
-    --primary-d:#1A5C48;
-    --gold:    #C9A227;
-    --gold-l:  #2A2015;
-    --fg:      #F0EDE8;
-    --muted:   #9CA3AF;
-    --border:  #2A3D35;
-    --shadow:  0 2px 12px rgba(0,0,0,.3);
-    color-scheme: dark;
-  }
-}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg:      #090F0D; --surface: #111A16; --primary: #2A8C6A; --primary-d: #1A5C48;
+  --gold:    #C9A227; --gold-l: #1E1A09; --gold-btn: #C9A227;
+  --fg:      #EDE8DF; --muted: #9A9590; --border: #1E2B25; --shadow: 0 2px 14px rgba(0,0,0,.4);
+  color-scheme: dark;
+}}
 :root[data-theme="dark"] {
-  --bg:      #0F1A17;
-  --surface: #1C2B25;
-  --primary: #2A8C6A;
-  --primary-d:#1A5C48;
-  --gold:    #C9A227;
-  --gold-l:  #2A2015;
-  --fg:      #F0EDE8;
-  --muted:   #9CA3AF;
-  --border:  #2A3D35;
-  --shadow:  0 2px 12px rgba(0,0,0,.3);
+  --bg:#090F0D; --surface:#111A16; --primary:#2A8C6A; --primary-d:#1A5C48;
+  --gold:#C9A227; --gold-l:#1E1A09; --gold-btn:#C9A227;
+  --fg:#EDE8DF; --muted:#9A9590; --border:#1E2B25; --shadow:0 2px 14px rgba(0,0,0,.4);
   color-scheme: dark;
 }
-
-*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-body {
-  font-family: 'Cairo', system-ui, sans-serif;
-  background: var(--bg);
-  color: var(--fg);
-  direction: rtl;
-  font-size: 15px;
-  line-height: 1.6;
-  padding-left: max(16px, env(safe-area-inset-left, 0px));
-  padding-right: max(16px, env(safe-area-inset-right, 0px));
-  padding-block: 0;
-  -webkit-font-smoothing: antialiased;
-  min-height: 100dvh;
-  display: flex;
-  flex-direction: column;
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+body{
+  font-family:'Cairo',system-ui,sans-serif; background:var(--bg); color:var(--fg);
+  direction:rtl; font-size:15px; line-height:1.6;
+  padding-left:max(16px,env(safe-area-inset-left,0px));
+  padding-right:max(16px,env(safe-area-inset-right,0px));
+  padding-block:0; -webkit-font-smoothing:antialiased;
+  min-height:100dvh; display:flex; flex-direction:column;
 }
 
-/* ── Top bar ── */
-.topbar {
-  position: sticky;
-  top: env(safe-area-inset-top, 0px);
-  z-index: 20;
-  background: var(--primary);
-  margin-left: calc(-1 * max(16px, env(safe-area-inset-left, 0px)));
-  margin-right: calc(-1 * max(16px, env(safe-area-inset-right, 0px)));
-  padding: 14px max(20px, env(safe-area-inset-left, 0px));
-  display: flex;
-  align-items: center;
-  gap: 12px;
+/* ── Topbar ── */
+.topbar{
+  position:sticky; top:env(safe-area-inset-top,0px); z-index:30;
+  background:var(--primary);
+  margin-left:calc(-1 * max(16px,env(safe-area-inset-left,0px)));
+  margin-right:calc(-1 * max(16px,env(safe-area-inset-right,0px)));
+  padding:13px max(20px,env(safe-area-inset-left,0px));
+  display:flex; align-items:center; gap:12px;
 }
-body::before {
-  content: "";
-  position: fixed;
-  inset: 0 0 auto;
-  height: env(safe-area-inset-top, 0px);
-  background: var(--primary);
-  z-index: 21;
-}
-.topbar-logo {
-  width: 36px; height: 36px;
-  background: rgba(255,255,255,.18);
-  border-radius: 10px;
-  display: grid; place-items: center;
-  flex-shrink: 0;
-}
-.topbar-logo svg { width: 20px; height: 20px; fill: white; }
-.topbar-text { flex: 1; }
-.topbar-name { color: white; font-weight: 700; font-size: 15px; line-height: 1.2; }
-.topbar-sub  { color: rgba(255,255,255,.7); font-size: 12px; }
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--primary);z-index:31;}
+.topbar-logo{width:34px;height:34px;background:rgba(255,255,255,.18);border-radius:9px;display:grid;place-items:center;flex-shrink:0;}
+.topbar-logo svg{width:18px;height:18px;fill:white;}
+.topbar-name{color:white;font-weight:700;font-size:14px;line-height:1.2;flex:1;}
+.topbar-sub{color:rgba(255,255,255,.65);font-size:11px;}
+.topbar-back{background:rgba(255,255,255,.18);border:none;color:white;border-radius:8px;padding:5px 10px;font-family:inherit;font-size:12px;font-weight:600;cursor:pointer;display:none;}
 
-/* ── Hero strip ── */
-.hero {
-  background: linear-gradient(160deg, var(--primary) 0%, var(--primary-d) 100%);
-  margin-left: calc(-1 * max(16px, env(safe-area-inset-left, 0px)));
-  margin-right: calc(-1 * max(16px, env(safe-area-inset-right, 0px)));
-  padding: 20px max(20px, env(safe-area-inset-right, 0px)) 22px;
-  display: flex; gap: 14px; align-items: center;
-}
-.hero-avatar {
-  width: 82px; height: 82px; border-radius: 50%;
-  background: rgba(255,255,255,.12);
-  border: 3px solid rgba(255,255,255,.35);
-  display: grid; place-items: center; flex-shrink: 0;
-  font-size: 28px; color: white; font-weight: 800;
-}
-.hero-info { flex: 1; }
-.hero-name { color: white; font-size: 20px; font-weight: 800; }
-.hero-spec { color: rgba(255,255,255,.8); font-size: 12px; margin-bottom: 8px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-.hero-badges { display: flex; gap: 6px; flex-wrap: wrap; }
-.badge {
-  background: rgba(255,255,255,.15);
-  color: white; font-size: 11px; font-weight: 600;
-  padding: 3px 10px; border-radius: 20px;
-  border: 1px solid rgba(255,255,255,.2);
-}
+/* ── Views ── */
+.view{flex:1;display:flex;flex-direction:column;animation:fadeIn .35s ease both;}
+@keyframes fadeIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+[hidden]{display:none!important;}
 
-/* ── Progress bar ── */
-.progress-wrap {
-  margin: 20px 0 0;
+/* ═══════════════════════════════════════
+   VIEW 1: INTRO
+═══════════════════════════════════════ */
+.intro-hero{
+  background:linear-gradient(165deg,var(--primary) 0%,var(--primary-d) 100%);
+  margin-left:calc(-1 * max(16px,env(safe-area-inset-left,0px)));
+  margin-right:calc(-1 * max(16px,env(safe-area-inset-right,0px)));
+  padding:28px max(20px,env(safe-area-inset-right,0px)) 32px;
+  position:relative; overflow:hidden;
 }
-.progress-label {
-  font-size: 12px; color: var(--muted); margin-bottom: 8px;
-  display: flex; justify-content: space-between;
+.intro-hero::before{
+  content:'＋'; position:absolute; right:-10px; top:-10px;
+  font-size:140px; font-weight:900; color:rgba(255,255,255,.04);
+  pointer-events:none; line-height:1;
+  animation:floatBg 6s ease-in-out infinite;
 }
-.progress-track {
-  height: 4px; background: var(--border); border-radius: 4px;
-  overflow: hidden;
+@keyframes floatBg{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-10px) rotate(5deg)}}
+.intro-profile{display:flex;gap:16px;align-items:center;margin-bottom:22px;}
+.intro-avatar{
+  width:90px;height:90px;border-radius:50%;flex-shrink:0;
+  border:3px solid rgba(255,255,255,.4);overflow:hidden;
+  position:relative;
+  animation:avatarPop .6s cubic-bezier(.34,1.56,.64,1) .1s both;
 }
-.progress-fill {
-  height: 100%; background: var(--gold);
-  border-radius: 4px;
-  transition: width .4s cubic-bezier(.4,0,.2,1);
+.intro-avatar::after{
+  content:'';position:absolute;inset:-5px;border-radius:50%;
+  border:2px solid rgba(255,255,255,.3);
+  animation:pulseRing 2.5s ease-out infinite;
 }
+@keyframes avatarPop{from{opacity:0;transform:scale(.3)}to{opacity:1;transform:scale(1)}}
+@keyframes pulseRing{0%{transform:scale(1);opacity:.7}100%{transform:scale(1.45);opacity:0}}
+.intro-avatar img{width:100%;height:100%;object-fit:cover;display:block;}
+.intro-info{flex:1;}
+.intro-name{color:white;font-size:19px;font-weight:900;line-height:1.2;animation:slideUp .4s .2s both;}
+.intro-spec{color:rgba(255,255,255,.75);font-size:12px;margin-top:3px;line-height:1.4;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
+  animation:slideUp .4s .3s both;}
+.intro-badges{display:flex;gap:5px;flex-wrap:wrap;margin-top:8px;animation:slideUp .4s .4s both;}
+.badge{background:rgba(255,255,255,.15);color:white;font-size:11px;font-weight:600;
+  padding:3px 9px;border-radius:20px;border:1px solid rgba(255,255,255,.2);}
+@keyframes slideUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
 
-/* ── Step dots ── */
-.steps-row {
-  display: flex; justify-content: space-between;
-  margin: 16px 0 24px;
-  position: relative;
-}
-.steps-row::before {
-  content: "";
-  position: absolute;
-  top: 15px; right: 15px; left: 15px;
-  height: 2px; background: var(--border);
-  z-index: 0;
-}
-.step-dot {
-  display: flex; flex-direction: column; align-items: center; gap: 5px;
-  position: relative; z-index: 1;
-}
-.step-circle {
-  width: 30px; height: 30px; border-radius: 50%;
-  background: var(--surface); border: 2px solid var(--border);
-  display: grid; place-items: center;
-  font-size: 12px; font-weight: 700; color: var(--muted);
-  transition: all .3s;
-}
-.step-dot.done .step-circle { background: var(--primary); border-color: var(--primary); color: white; }
-.step-dot.active .step-circle { background: var(--gold); border-color: var(--gold); color: white; }
-.step-dot-label { font-size: 10px; color: var(--muted); white-space: nowrap; }
-.step-dot.active .step-dot-label { color: var(--gold); font-weight: 700; }
-.step-dot.done .step-dot-label { color: var(--primary); font-weight: 600; }
+/* Stats counters */
+.stats-row{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:22px;animation:slideUp .4s .5s both;}
+.stat-box{background:rgba(255,255,255,.12);border-radius:12px;padding:12px 8px;text-align:center;border:1px solid rgba(255,255,255,.12);}
+.stat-num{color:var(--gold-btn);font-size:22px;font-weight:900;line-height:1;font-variant-numeric:tabular-nums;}
+.stat-lbl{color:rgba(255,255,255,.7);font-size:11px;margin-top:3px;}
 
-/* ── Cards ── */
-.card {
-  background: var(--surface);
-  border-radius: var(--r);
-  box-shadow: var(--shadow);
-  border: 1px solid var(--border);
-  padding: 20px;
-  margin-bottom: 16px;
+/* CTA buttons */
+.cta-stack{display:flex;flex-direction:column;gap:10px;animation:slideUp .4s .6s both;}
+.btn-cta{
+  display:flex;align-items:center;justify-content:center;gap:8px;
+  border:none;border-radius:13px;padding:15px;font-family:inherit;
+  font-size:15px;font-weight:800;cursor:pointer;transition:all .2s cubic-bezier(.34,1.56,.64,1);
+  position:relative;overflow:hidden;
 }
-.card-title {
-  font-size: 14px; font-weight: 700; color: var(--muted);
-  text-transform: uppercase; letter-spacing: .04em;
-  margin-bottom: 14px; display: flex; align-items: center; gap: 8px;
-}
-.card-title svg { width: 16px; height: 16px; }
+.btn-cta:active{transform:scale(.96);}
+.btn-cta-primary{background:var(--gold-btn);color:#1a1200;box-shadow:0 4px 20px rgba(201,162,39,.4);}
+.btn-cta-primary:hover{transform:translateY(-2px);box-shadow:0 6px 24px rgba(201,162,39,.5);}
+.btn-cta-secondary{background:rgba(255,255,255,.12);color:white;border:1.5px solid rgba(255,255,255,.3);}
+.btn-cta-secondary:hover{background:rgba(255,255,255,.2);}
+.btn-icon{font-size:18px;}
 
-/* ── Service options ── */
-.service-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-.service-opt {
-  border: 2px solid var(--border);
-  border-radius: 12px;
-  padding: 14px 12px;
-  cursor: pointer;
-  transition: all .2s;
-  text-align: center;
-  background: transparent;
-  color: var(--fg);
-  font-family: inherit;
-}
-.service-opt:hover { border-color: var(--primary); background: var(--gold-l); }
-.service-opt.selected { border-color: var(--primary); background: var(--gold-l); }
-.service-icon { font-size: 24px; margin-bottom: 6px; display: block; }
-.service-name { font-size: 13px; font-weight: 700; display: block; color: var(--fg); }
-.service-price { font-size: 11px; color: var(--muted); display: block; margin-top: 2px; }
-.service-opt.selected .service-name { color: var(--primary); }
+/* Features strip */
+.features-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:20px 0 8px;}
+.feat-card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:14px 10px;text-align:center;
+  box-shadow:var(--shadow);transition:transform .2s cubic-bezier(.34,1.56,.64,1);}
+.feat-card:hover{transform:translateY(-2px);}
+.feat-icon{font-size:22px;margin-bottom:6px;}
+.feat-title{font-size:11px;font-weight:700;line-height:1.3;color:var(--fg);}
+.feat-sub{font-size:10px;color:var(--muted);margin-top:2px;line-height:1.3;}
 
-/* ── Date strip ── */
-.date-strip { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; }
-.date-strip::-webkit-scrollbar { display: none; }
-.date-opt {
-  flex-shrink: 0; min-width: 60px;
-  border: 2px solid var(--border);
-  border-radius: 12px; padding: 10px 8px;
-  cursor: pointer; text-align: center;
-  background: transparent; color: var(--fg);
-  font-family: inherit;
-  transition: all .2s;
-}
-.date-opt:hover { border-color: var(--primary); }
-.date-opt.selected { background: var(--primary); border-color: var(--primary); color: white; }
-.date-day  { font-size: 11px; display: block; }
-.date-num  { font-size: 20px; font-weight: 800; display: block; line-height: 1.1; }
-.date-mon  { font-size: 10px; display: block; opacity: .8; }
+/* ═══════════════════════════════════════
+   VIEW 2: BOOKING WIZARD
+═══════════════════════════════════════ */
+.booking-wrap{flex:1;display:flex;flex-direction:column;padding-top:16px;}
+.progress-wrap{margin-bottom:16px;}
+.progress-label{font-size:12px;color:var(--muted);margin-bottom:7px;display:flex;justify-content:space-between;}
+.progress-track{height:4px;background:var(--border);border-radius:4px;overflow:hidden;}
+.progress-fill{height:100%;background:var(--gold);border-radius:4px;transition:width .4s cubic-bezier(.4,0,.2,1);}
+.steps-row{display:flex;justify-content:space-between;margin-bottom:22px;position:relative;}
+.steps-row::before{content:"";position:absolute;top:15px;right:15px;left:15px;height:2px;background:var(--border);z-index:0;}
+.step-dot{display:flex;flex-direction:column;align-items:center;gap:5px;position:relative;z-index:1;}
+.step-circle{width:30px;height:30px;border-radius:50%;background:var(--surface);border:2px solid var(--border);
+  display:grid;place-items:center;font-size:12px;font-weight:700;color:var(--muted);transition:all .3s;}
+.step-dot.done .step-circle{background:var(--primary);border-color:var(--primary);color:white;}
+.step-dot.active .step-circle{background:var(--gold);border-color:var(--gold);color:white;}
+.step-dot-label{font-size:10px;color:var(--muted);}
+.step-dot.active .step-dot-label{color:var(--gold);font-weight:700;}
+.step-dot.done .step-dot-label{color:var(--primary);font-weight:600;}
+.step-view{flex:1;display:flex;flex-direction:column;animation:fadeIn .3s ease;}
+.section-title{font-size:17px;font-weight:800;margin-bottom:3px;}
+.section-sub{font-size:13px;color:var(--muted);margin-bottom:18px;}
 
-/* ── Time slots ── */
-.time-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-.time-opt {
-  border: 2px solid var(--border);
-  border-radius: 10px; padding: 10px 4px;
-  cursor: pointer; text-align: center;
-  background: transparent; color: var(--fg);
-  font-family: inherit; font-size: 13px; font-weight: 600;
-  transition: all .2s;
-}
-.time-opt:hover:not(.taken) { border-color: var(--primary); background: var(--gold-l); }
-.time-opt.selected { background: var(--primary); border-color: var(--primary); color: white; }
-.time-opt.taken { opacity: .35; cursor: not-allowed; text-decoration: line-through; }
-.time-badge { font-size: 9px; display: block; font-weight: 500; margin-top: 2px; }
-.time-opt.selected .time-badge { opacity: .8; }
+/* Cards */
+.card{background:var(--surface);border-radius:var(--r);box-shadow:var(--shadow);border:1px solid var(--border);padding:18px;margin-bottom:14px;}
+.card-title{font-size:13px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;margin-bottom:12px;display:flex;align-items:center;gap:7px;}
+.card-title svg{width:15px;height:15px;}
 
-/* ── Form ── */
-.form-row { margin-bottom: 14px; }
-.form-label { font-size: 13px; font-weight: 600; margin-bottom: 5px; display: block; }
-.form-input {
-  width: 100%; padding: 11px 14px;
-  border: 2px solid var(--border);
-  border-radius: 10px;
-  background: var(--bg);
-  color: var(--fg);
-  font-family: inherit; font-size: 14px;
-  transition: border .2s;
-  outline: none;
-}
-.form-input:focus { border-color: var(--primary); }
-.form-input::placeholder { color: var(--muted); }
-.form-hint { font-size: 11px; color: var(--muted); margin-top: 4px; }
+/* Service grid */
+.service-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;}
+.service-opt{border:2px solid var(--border);border-radius:12px;padding:13px 10px;cursor:pointer;
+  text-align:center;background:transparent;color:var(--fg);font-family:inherit;
+  transition:transform .2s cubic-bezier(.34,1.56,.64,1),border-color .2s,background .2s;}
+.service-opt:hover:not(.selected){transform:translateY(-2px);border-color:var(--primary);}
+.service-opt.selected{border-color:var(--primary);background:var(--gold-l);transform:scale(1.03);}
+.service-icon{font-size:22px;display:block;margin-bottom:5px;}
+.service-name{font-size:12px;font-weight:700;display:block;}
+.service-price{font-size:11px;color:var(--muted);display:block;margin-top:2px;}
+.service-opt.selected .service-name{color:var(--primary);}
 
-/* ── Buttons ── */
-.btn-primary {
-  display: block; width: 100%;
-  background: var(--primary); color: white;
-  border: none; border-radius: 12px;
-  padding: 14px; font-family: inherit;
-  font-size: 15px; font-weight: 700;
-  cursor: pointer; transition: all .2s;
-  margin-top: 20px;
-}
-.btn-primary:hover { background: var(--primary-d); transform: translateY(-1px); box-shadow: 0 4px 16px rgba(26,92,72,.3); }
-.btn-primary:active { transform: translateY(0); }
-.btn-primary:disabled { opacity: .5; cursor: not-allowed; transform: none; box-shadow: none; }
+/* Date strip */
+.date-strip{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;}
+.date-strip::-webkit-scrollbar{display:none;}
+.date-opt{flex-shrink:0;min-width:58px;border:2px solid var(--border);border-radius:12px;padding:9px 7px;
+  cursor:pointer;text-align:center;background:transparent;color:var(--fg);font-family:inherit;
+  transition:all .2s cubic-bezier(.34,1.56,.64,1);}
+.date-opt:hover{border-color:var(--primary);}
+.date-opt.selected{background:var(--primary);border-color:var(--primary);color:white;}
+.date-day{font-size:10px;display:block;}.date-num{font-size:19px;font-weight:800;display:block;line-height:1.1;}.date-mon{font-size:9px;display:block;opacity:.8;}
 
-.btn-back {
-  display: inline-flex; align-items: center; gap: 6px;
-  background: none; border: none;
-  color: var(--muted); font-family: inherit; font-size: 13px;
-  cursor: pointer; padding: 4px 0; margin-top: 10px;
-}
-.btn-back:hover { color: var(--fg); }
+/* Time grid */
+.time-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;}
+.time-opt{border:2px solid var(--border);border-radius:10px;padding:9px 4px;cursor:pointer;
+  text-align:center;background:transparent;color:var(--fg);font-family:inherit;font-size:12px;font-weight:600;
+  transition:all .2s cubic-bezier(.34,1.56,.64,1);}
+.time-opt:hover:not(.taken){border-color:var(--primary);transform:translateY(-2px);}
+.time-opt.selected{background:var(--primary);border-color:var(--primary);color:white;transform:scale(1.05);}
+.time-opt.taken{opacity:.35;cursor:not-allowed;text-decoration:line-through;}
+.time-badge{font-size:9px;display:block;font-weight:500;margin-top:2px;}
 
-/* ── Summary strip ── */
-.summary-strip {
-  background: var(--gold-l);
-  border: 1px solid var(--gold);
-  border-radius: 12px; padding: 14px 16px;
-  margin-bottom: 16px;
-  display: flex; flex-direction: column; gap: 8px;
-}
-.sum-row { display: flex; justify-content: space-between; align-items: center; font-size: 13px; }
-.sum-label { color: var(--muted); }
-.sum-value { font-weight: 700; color: var(--primary); }
+/* Form */
+.form-row{margin-bottom:13px;}
+.form-label{font-size:13px;font-weight:600;margin-bottom:5px;display:block;}
+.form-input{width:100%;padding:11px 13px;border:2px solid var(--border);border-radius:10px;
+  background:var(--bg);color:var(--fg);font-family:inherit;font-size:14px;transition:border .2s;outline:none;}
+.form-input:focus{border-color:var(--primary);}
+.form-input::placeholder{color:var(--muted);}
+.form-hint{font-size:11px;color:var(--muted);margin-top:3px;}
 
-/* ── Confirmation screen ── */
-.confirm-screen { text-align: center; padding: 24px 0; }
-.confirm-icon {
-  width: 72px; height: 72px; border-radius: 50%;
-  background: linear-gradient(135deg, var(--primary), var(--primary-d));
-  display: grid; place-items: center; margin: 0 auto 16px;
-  box-shadow: 0 4px 20px rgba(26,92,72,.3);
-}
-.confirm-icon svg { width: 36px; height: 36px; fill: white; }
-.confirm-title { font-size: 22px; font-weight: 800; margin-bottom: 6px; }
-.confirm-sub { color: var(--muted); font-size: 14px; margin-bottom: 24px; }
-.confirm-ref {
-  background: var(--gold-l); border: 1px solid var(--gold);
-  border-radius: 10px; padding: 12px 16px;
-  font-size: 20px; font-weight: 800;
-  color: var(--primary); letter-spacing: .08em;
-  margin-bottom: 20px;
-}
-.confirm-details { text-align: right; }
+/* Summary */
+.summary-strip{background:var(--gold-l);border:1px solid var(--gold);border-radius:12px;padding:13px 15px;margin-bottom:14px;display:flex;flex-direction:column;gap:7px;}
+.sum-row{display:flex;justify-content:space-between;align-items:center;font-size:13px;}
+.sum-label{color:var(--muted);}.sum-value{font-weight:700;color:var(--primary);}
 
-/* ── Info tiles ── */
-.info-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 14px; }
-.info-tile {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 12px; padding: 14px 12px;
-  display: flex; gap: 10px; align-items: center;
-}
-.info-tile-icon {
-  width: 36px; height: 36px; border-radius: 10px;
-  background: var(--gold-l); display: grid; place-items: center;
-  flex-shrink: 0; font-size: 16px;
-}
-.info-tile-text { font-size: 11px; }
-.info-tile-label { color: var(--muted); display: block; }
-.info-tile-val { font-weight: 700; font-size: 13px; display: block; }
+/* Buttons */
+.btn-primary{display:block;width:100%;background:var(--primary);color:white;border:none;border-radius:12px;
+  padding:14px;font-family:inherit;font-size:15px;font-weight:700;cursor:pointer;
+  transition:all .2s cubic-bezier(.34,1.56,.64,1);margin-top:auto;position:relative;overflow:hidden;}
+.btn-primary:hover{background:var(--primary-d);transform:translateY(-1px);box-shadow:0 4px 16px rgba(26,92,72,.3);}
+.btn-primary:active{transform:translateY(0);}
+.btn-primary:disabled{opacity:.4;cursor:not-allowed;transform:none;box-shadow:none;}
+.btn-back{display:inline-flex;align-items:center;gap:5px;background:none;border:none;color:var(--muted);
+  font-family:inherit;font-size:13px;cursor:pointer;padding:8px 0;margin-bottom:4px;}
+.btn-back:hover{color:var(--fg);}
 
-/* ── Sections ── */
-.section-title {
-  font-size: 17px; font-weight: 800; margin-bottom: 4px;
+/* ── Confirm screen ── */
+.confirm-screen{text-align:center;padding:16px 0;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;}
+.confirm-icon{width:72px;height:72px;border-radius:50%;background:linear-gradient(135deg,var(--primary),var(--primary-d));
+  display:grid;place-items:center;margin:0 auto 14px;box-shadow:0 4px 20px rgba(26,92,72,.3);
+  animation:confirmPop .65s cubic-bezier(.34,1.56,.64,1) both;}
+@keyframes confirmPop{0%{transform:scale(0) rotate(-180deg);opacity:0}100%{transform:scale(1) rotate(0);opacity:1}}
+.confirm-icon svg{width:36px;height:36px;fill:white;}
+.confirm-title{font-size:21px;font-weight:900;margin-bottom:5px;animation:slideUp .4s .2s both;}
+.confirm-sub{color:var(--muted);font-size:13px;margin-bottom:18px;animation:slideUp .4s .3s both;}
+.confirm-ref{background:var(--gold-l);border:1px solid var(--gold);border-radius:10px;padding:11px 16px;
+  font-size:20px;font-weight:800;color:var(--primary);letter-spacing:.08em;margin-bottom:16px;animation:fadeIn .4s .4s both;width:100%;}
+
+/* ── WhatsApp Preview (shown after booking) ── */
+.wa-preview{
+  background:#0A1612; border-radius:16px; overflow:hidden;
+  margin-top:14px; animation:slideUp .5s .6s both;
+  border:1px solid #1E3028;
 }
-.section-sub { font-size: 13px; color: var(--muted); margin-bottom: 20px; }
+.wa-header{background:#1A5C48;padding:10px 14px;display:flex;align-items:center;gap:10px;}
+.wa-header-icon{width:32px;height:32px;border-radius:50%;background:#25D366;display:grid;place-items:center;flex-shrink:0;}
+.wa-header-icon svg{width:18px;height:18px;fill:white;}
+.wa-header-info{flex:1;}
+.wa-header-name{color:white;font-size:13px;font-weight:700;}
+.wa-header-status{color:rgba(255,255,255,.65);font-size:11px;}
+.wa-body{padding:12px 14px;}
+.wa-bubble{background:#1E3028;border-radius:0 12px 12px 12px;padding:11px 13px;display:inline-block;max-width:90%;}
+.wa-bubble-text{color:#E8F5E9;font-size:13px;line-height:1.6;}
+.wa-bubble-time{color:rgba(255,255,255,.4);font-size:10px;text-align:left;margin-top:5px;}
+.wa-bubble .hi{color:#25D366;font-weight:700;}
 
-/* ── Page wrapper ── */
-.page { max-width: 520px; margin: 0 auto; padding-bottom: 24px; flex: 1; display: flex; flex-direction: column; }
-.main-content { padding-top: 16px; flex: 1; display: flex; flex-direction: column; }
-#wizard { flex: 1; display: flex; flex-direction: column; }
+/* ═══════════════════════════════════════
+   VIEW 3: DASHBOARD
+═══════════════════════════════════════ */
+.dash-wrap{flex:1;display:flex;flex-direction:column;padding-top:16px;}
+.dash-greeting{margin-bottom:16px;}
+.dash-greeting-sub{font-size:12px;color:var(--muted);}
+.dash-greeting-name{font-size:20px;font-weight:900;line-height:1.2;}
+.dash-greeting-date{font-size:12px;color:var(--gold);font-weight:600;margin-top:2px;}
 
-/* ── Transition ── */
-.step-view { animation: fadeUp .3s ease; flex: 1; display: flex; flex-direction: column; }
-.step-view > .btn-primary { margin-top: auto; }
-.step-view > .btn-back   { margin-bottom: 4px; }
-@keyframes fadeUp {
-  from { opacity: 0; transform: translateY(12px); }
-  to   { opacity: 1; transform: translateY(0); }
+/* Stat cards */
+.dash-stats{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:16px;}
+.dash-stat{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:13px 12px;box-shadow:var(--shadow);}
+.dash-stat-num{font-size:24px;font-weight:900;line-height:1;font-variant-numeric:tabular-nums;}
+.dash-stat-lbl{font-size:11px;color:var(--muted);margin-top:3px;}
+.dash-stat-icon{font-size:18px;margin-bottom:5px;}
+.stat-green{color:var(--primary);}
+.stat-gold{color:var(--gold);}
+.stat-blue{color:#1565C0;}
+.stat-purple{color:#6B21A8;}
+
+/* Appointment list */
+.appt-list{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);box-shadow:var(--shadow);overflow:hidden;margin-bottom:14px;}
+.appt-list-header{padding:13px 16px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;}
+.appt-list-title{font-size:14px;font-weight:700;}
+.appt-list-badge{background:var(--primary);color:white;font-size:11px;font-weight:700;padding:2px 8px;border-radius:20px;}
+.appt-item{padding:12px 16px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:11px;cursor:pointer;transition:background .15s;}
+.appt-item:last-child{border-bottom:none;}
+.appt-item:hover{background:var(--bg);}
+.appt-time-col{font-size:12px;font-weight:700;color:var(--muted);min-width:46px;text-align:center;font-variant-numeric:tabular-nums;}
+.appt-dot{width:9px;height:9px;border-radius:50%;flex-shrink:0;}
+.dot-done{background:#22C55E;}.dot-active{background:#3B82F6;}.dot-upcoming{background:var(--border);}
+.appt-info{flex:1;}
+.appt-name{font-size:13px;font-weight:700;line-height:1.2;}
+.appt-type{font-size:11px;color:var(--muted);margin-top:1px;}
+.appt-status{font-size:10px;font-weight:700;padding:2px 8px;border-radius:20px;}
+.status-done{background:#DCFCE7;color:#15803D;}
+.status-active{background:#DBEAFE;color:#1D4ED8;}
+.status-upcoming{background:var(--bg);color:var(--muted);border:1px solid var(--border);}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]) .status-done{background:#14532D;color:#86EFAC;}
+  :root:not([data-theme="light"]) .status-active{background:#1E3A5F;color:#93C5FD;}
 }
 
-/* ── Entrance animations ── */
-.topbar { animation: topbarSlide .4s ease both; }
-@keyframes topbarSlide {
-  from { transform: translateY(-100%); }
-  to   { transform: translateY(0); }
-}
-.hero-avatar {
-  animation: avatarPop .6s cubic-bezier(.34,1.56,.64,1) .15s both;
-  position: relative;
-}
-.hero-avatar::after {
-  content: '';
-  position: absolute;
-  inset: -5px; border-radius: 50%;
-  border: 2px solid rgba(255,255,255,.35);
-  animation: pulseRing 2.5s ease-out infinite;
-}
-@keyframes avatarPop {
-  from { opacity: 0; transform: scale(.4); }
-  to   { opacity: 1; transform: scale(1); }
-}
-@keyframes pulseRing {
-  0%   { transform: scale(1); opacity: .8; }
-  100% { transform: scale(1.4); opacity: 0; }
-}
-.hero-name  { animation: slideUp .45s .25s both; }
-.hero-spec  { animation: slideUp .45s .35s both; }
-.hero-badges{ animation: slideUp .45s .45s both; }
-@keyframes slideUp {
-  from { opacity: 0; transform: translateY(14px); }
-  to   { opacity: 1; transform: translateY(0); }
-}
-.info-tile:nth-child(1){ animation: fadeUp .4s .2s both; }
-.info-tile:nth-child(2){ animation: fadeUp .4s .3s both; }
-.info-tile:nth-child(3){ animation: fadeUp .4s .4s both; }
-.info-tile:nth-child(4){ animation: fadeUp .4s .5s both; }
-.install-banner { animation: slideDown .45s .65s both; }
-@keyframes slideDown {
-  from { opacity: 0; transform: translateY(-10px); }
-  to   { opacity: 1; transform: translateY(0); }
-}
-.progress-wrap { animation: fadeUp .4s .7s both; }
-.steps-row     { animation: fadeUp .4s .75s both; }
+/* Notification card */
+.notif-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);box-shadow:var(--shadow);padding:14px 16px;display:flex;gap:12px;align-items:flex-start;}
+.notif-icon{width:40px;height:40px;border-radius:11px;background:#25D366;display:grid;place-items:center;flex-shrink:0;}
+.notif-icon svg{width:22px;height:22px;fill:white;}
+.notif-content{flex:1;}
+.notif-title{font-size:13px;font-weight:700;margin-bottom:3px;}
+.notif-text{font-size:12px;color:var(--muted);line-height:1.5;}
+.notif-time{font-size:10px;color:var(--muted);margin-top:5px;}
+.notif-new{background:var(--primary);color:white;font-size:9px;font-weight:700;padding:2px 7px;border-radius:20px;margin-right:auto;}
 
-/* ── Service card hover bounce ── */
-.service-opt {
-  transition: transform .2s cubic-bezier(.34,1.56,.64,1), border-color .2s, background .2s;
+/* New booking notification pulse */
+@keyframes notifSlide{
+  0%{transform:translateY(-80px);opacity:0}
+  15%{transform:translateY(0);opacity:1}
+  80%{transform:translateY(0);opacity:1}
+  100%{transform:translateY(-80px);opacity:0}
 }
-.service-opt:hover:not(.selected){ transform: translateY(-3px); }
-.service-opt.selected{ transform: scale(1.03); }
+.push-notif{
+  position:fixed;top:calc(env(safe-area-inset-top,0px) + 60px);
+  left:max(16px,env(safe-area-inset-left,0px));
+  right:max(16px,env(safe-area-inset-right,0px));
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:16px;box-shadow:0 8px 32px rgba(0,0,0,.2);
+  padding:12px 14px;display:flex;gap:10px;align-items:center;
+  z-index:100;animation:notifSlide 4s ease both;
+}
+.push-notif-icon{width:36px;height:36px;border-radius:9px;background:#25D366;display:grid;place-items:center;flex-shrink:0;}
+.push-notif-icon svg{width:20px;height:20px;fill:white;}
+.push-notif-text{flex:1;}
+.push-notif-title{font-size:12px;font-weight:700;}
+.push-notif-sub{font-size:11px;color:var(--muted);}
+.push-notif-time{font-size:10px;color:var(--muted);}
 
-/* ── Date/time hover ── */
-.date-opt, .time-opt { transition: all .18s cubic-bezier(.34,1.56,.64,1); }
-.date-opt:hover:not(.selected)   { transform: translateY(-2px); }
-.time-opt:hover:not(.taken):not(.selected){ transform: translateY(-2px); }
-.date-opt.selected, .time-opt.selected { transform: scale(1.06); }
+/* ── Shared animations ── */
+.dash-stat{animation:fadeIn .35s ease both;}
+.dash-stat:nth-child(1){animation-delay:.05s}
+.dash-stat:nth-child(2){animation-delay:.1s}
+.dash-stat:nth-child(3){animation-delay:.15s}
+.dash-stat:nth-child(4){animation-delay:.2s}
+.appt-item{animation:fadeIn .3s ease both;}
+.appt-item:nth-child(1){animation-delay:.1s}
+.appt-item:nth-child(2){animation-delay:.15s}
+.appt-item:nth-child(3){animation-delay:.2s}
+.appt-item:nth-child(4){animation-delay:.25s}
+.appt-item:nth-child(5){animation-delay:.3s}
+.appt-item:nth-child(6){animation-delay:.35s}
+.appt-item:nth-child(7){animation-delay:.4s}
 
-/* ── Button ripple ── */
-.btn-primary { position: relative; overflow: hidden; }
-.btn-primary::after {
-  content: ''; position: absolute; inset: 0;
-  background: rgba(255,255,255,.15);
-  opacity: 0; border-radius: inherit;
-  transition: opacity .15s;
-}
-.btn-primary:not(:disabled):active::after { opacity: 1; }
-
-/* ── Confirm pop ── */
-.confirm-icon {
-  animation: confirmPop .65s cubic-bezier(.34,1.56,.64,1) both;
-}
-@keyframes confirmPop {
-  0%   { transform: scale(0) rotate(-180deg); opacity: 0; }
-  100% { transform: scale(1) rotate(0); opacity: 1; }
-}
-.confirm-title { animation: slideUp .4s .25s both; }
-.confirm-sub   { animation: slideUp .4s .35s both; }
-.confirm-ref   { animation: fadeUp .4s .45s both; }
-
-/* ── Hero decorative cross ── */
-.hero { position: relative; overflow: hidden; }
-.hero::before {
-  content: '+';
-  position: absolute; right: -15px; top: -18px;
-  font-size: 130px; font-weight: 900; line-height: 1;
-  color: rgba(255,255,255,.05); pointer-events: none;
-  animation: floatCross 5s ease-in-out infinite;
-}
-.hero::after {
-  content: '🩺';
-  position: absolute; left: 10px; bottom: 8px;
-  font-size: 28px; opacity: .12; pointer-events: none;
-  animation: floatCross 4s ease-in-out 1s infinite;
-}
-@keyframes floatCross {
-  0%,100%{ transform: translateY(0) rotate(0deg); }
-  50%    { transform: translateY(-7px) rotate(6deg); }
-}
-
-/* ── PWA install banner ── */
-.install-banner {
-  background: var(--primary);
-  color: white;
-  border-radius: 12px;
-  padding: 12px 16px;
-  display: flex; align-items: center; gap: 12px;
-  margin-bottom: 20px;
-  cursor: pointer;
-}
-.install-banner-icon { font-size: 20px; flex-shrink: 0; }
-.install-banner-text { flex: 1; font-size: 12px; }
-.install-banner-title { font-weight: 700; display: block; font-size: 13px; }
-.install-banner-btn {
-  background: white; color: var(--primary);
-  border: none; border-radius: 8px; padding: 6px 12px;
-  font-family: inherit; font-weight: 700; font-size: 12px;
-  cursor: pointer; white-space: nowrap;
-}
-
-/* ── Divider ── */
-.divider { height: 1px; background: var(--border); margin: 20px 0; }
-
-@media (prefers-reduced-motion: reduce) {
-  *, .step-view { animation: none !important; transition: none !important; }
-}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 
-<!-- ═══ HEADER ═══ -->
+<!-- ── TOPBAR ── -->
 <div class="topbar">
   <div class="topbar-logo">
-    <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 14H9V8h2v8zm4 0h-2V8h2v8z"/><path d="M11 6H9V4h2v2zm4 0h-2V4h2v2z" fill="none"/></svg>
+    <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 14.5v-9l6 4.5-6 4.5z"/></svg>
   </div>
-  <div class="topbar-text">
-    <div class="topbar-name">د. محمود أحمد سليمان</div>
+  <div class="topbar-name">
+    <div>د. محمود أحمد سليمان</div>
     <div class="topbar-sub">أخصائي نساء وتوليد وعلاج تأخر الإنجاب</div>
   </div>
+  <button class="topbar-back" id="topbarBack" onclick="goIntro()">→ رجوع</button>
 </div>
 
-<div class="page">
+<!-- ═══════════ VIEW 1: INTRO ═══════════ -->
+<div class="view" id="viewIntro">
 
-<!-- ═══ HERO ═══ -->
-<div class="hero">
-  <div class="hero-info">
-    <div class="hero-name">د. محمود أحمد سليمان</div>
-    <div class="hero-spec">أخصائي نساء وتوليد • علاج تأخر الإنجاب • حقن مجهري</div>
-    <div class="hero-badges">
-      <span class="badge">✓ متاح اليوم</span>
-      <span class="badge">⭐ 4.9 تقييم</span>
-      <span class="badge">١٤ ألف+ متابع</span>
+  <div class="intro-hero">
+    <div class="intro-profile">
+      <div class="intro-avatar">
+        <img src="data:image/jpeg;base64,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" alt="د. محمود سليمان">
+      </div>
+      <div class="intro-info">
+        <div class="intro-name">د. محمود أحمد سليمان</div>
+        <div class="intro-spec">أخصائي نساء وتوليد • علاج تأخر الإنجاب • حقن مجهري ICSI</div>
+        <div class="intro-badges">
+          <span class="badge">✓ متاح اليوم</span>
+          <span class="badge">⭐ 4.9</span>
+          <span class="badge">١٤ ألف+ متابع</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="stats-row">
+      <div class="stat-box"><div class="stat-num" id="cnt1">٠</div><div class="stat-lbl">مريضة حامل</div></div>
+      <div class="stat-box"><div class="stat-num" id="cnt2">٠</div><div class="stat-lbl">ولادة ناجحة</div></div>
+      <div class="stat-box"><div class="stat-num" id="cnt3">٠</div><div class="stat-lbl">سنوات خبرة</div></div>
+    </div>
+
+    <div class="cta-stack">
+      <button class="btn-cta btn-cta-primary" onclick="goBooking()">
+        <span class="btn-icon">📅</span> احجزي موعدك دلوقتي
+      </button>
+      <button class="btn-cta btn-cta-secondary" onclick="goDashboard()">
+        <span class="btn-icon">📊</span> شوف لوحة تحكم الدكتور
+      </button>
     </div>
   </div>
-  <div class="hero-avatar" style="background:none;border-color:rgba(255,255,255,.4);overflow:hidden;"><img src="data:image/jpeg;base64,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" style="width:100%;height:100%;object-fit:cover;border-radius:50%;display:block;" alt="د. محمود سليمان"></div>
-</div>
 
-<!-- ═══ INFO TILES ═══ -->
-<div class="main-content">
-<div class="info-row">
-  <div class="info-tile">
-    <div class="info-tile-icon">📍</div>
-    <div class="info-tile-text">
-      <span class="info-tile-label">العنوان</span>
-      <span class="info-tile-val">عيادة د. محمود</span>
+  <div class="features-strip">
+    <div class="feat-card">
+      <div class="feat-icon">📱</div>
+      <div class="feat-title">حجز بدون مكالمات</div>
+      <div class="feat-sub">المريضة بتحجز في ثواني</div>
+    </div>
+    <div class="feat-card">
+      <div class="feat-icon">💬</div>
+      <div class="feat-title">تأكيد واتساب تلقائي</div>
+      <div class="feat-sub">المريضة تاخد رسالة فوراً</div>
+    </div>
+    <div class="feat-card">
+      <div class="feat-icon">📊</div>
+      <div class="feat-title">لوحة تحكم لايف</div>
+      <div class="feat-sub">مواعيدك في إيدك دايماً</div>
     </div>
   </div>
-  <div class="info-tile">
-    <div class="info-tile-icon">🕐</div>
-    <div class="info-tile-text">
-      <span class="info-tile-label">مواعيد العمل</span>
-      <span class="info-tile-val">١٠ص – ٨م</span>
-    </div>
-  </div>
-  <div class="info-tile">
-    <div class="info-tile-icon">🩺</div>
-    <div class="info-tile-text">
-      <span class="info-tile-label">التخصص</span>
-      <span class="info-tile-val">نساء وتوليد</span>
-    </div>
-  </div>
-  <div class="info-tile">
-    <div class="info-tile-icon">📞</div>
-    <div class="info-tile-text">
-      <span class="info-tile-label">التواصل</span>
-      <span class="info-tile-val">واتساب / تليفون</span>
-    </div>
-  </div>
-</div>
 
-<!-- ═══ INSTALL BANNER ═══ -->
-<div class="install-banner" id="installBanner">
-  <div class="install-banner-icon">📲</div>
-  <div class="install-banner-text">
-    <span class="install-banner-title">ثبّت التطبيق</span>
-    احفظ على الشاشة الرئيسية للوصول السريع
-  </div>
-  <button class="install-banner-btn" onclick="document.getElementById('installBanner').style.display='none'">تثبيت</button>
-</div>
+</div><!-- /viewIntro -->
 
-<!-- ═══ WIZARD ═══ -->
-<div id="wizard">
+<!-- ═══════════ VIEW 2: BOOKING ═══════════ -->
+<div class="view" id="viewBooking" hidden>
+<div class="booking-wrap">
 
-  <!-- Progress -->
   <div class="progress-wrap">
-    <div class="progress-label">
-      <span id="stepLabel">الخطوة ١ من ٤</span>
-      <span id="stepPct">٢٥٪</span>
-    </div>
+    <div class="progress-label"><span id="stepLabel">الخطوة ١ من ٤</span><span id="stepPct">٢٥٪</span></div>
     <div class="progress-track"><div class="progress-fill" id="progressFill" style="width:25%"></div></div>
   </div>
-
-  <!-- Step dots -->
   <div class="steps-row">
     <div class="step-dot active" id="dot1"><div class="step-circle">١</div><div class="step-dot-label">الخدمة</div></div>
     <div class="step-dot" id="dot2"><div class="step-circle">٢</div><div class="step-dot-label">الموعد</div></div>
@@ -574,287 +430,361 @@ body::before {
     <div class="step-dot" id="dot4"><div class="step-circle">٤</div><div class="step-dot-label">تأكيد</div></div>
   </div>
 
-  <!-- ── STEP 1: Service ── -->
+  <!-- STEP 1 -->
   <div id="step1" class="step-view">
-    <div class="section-title">اختار الخدمة</div>
-    <div class="section-sub">ايه اللي تحتاجه؟</div>
-
+    <div class="section-title">اختاري الخدمة</div>
+    <div class="section-sub">ايه اللي تحتاجيه؟</div>
     <div class="service-grid">
       <button class="service-opt" data-svc="كشف نساء وتوليد" data-price="٣٥٠ جنيه" onclick="selectService(this)">
-        <span class="service-icon">🩺</span>
-        <span class="service-name">كشف نساء وتوليد</span>
-        <span class="service-price">٣٥٠ جنيه</span>
+        <span class="service-icon">🩺</span><span class="service-name">كشف نساء وتوليد</span><span class="service-price">٣٥٠ جنيه</span>
       </button>
       <button class="service-opt" data-svc="متابعة حمل" data-price="٢٥٠ جنيه" onclick="selectService(this)">
-        <span class="service-icon">🤰</span>
-        <span class="service-name">متابعة حمل</span>
-        <span class="service-price">٢٥٠ جنيه</span>
+        <span class="service-icon">🤰</span><span class="service-name">متابعة حمل</span><span class="service-price">٢٥٠ جنيه</span>
       </button>
       <button class="service-opt" data-svc="علاج تأخر الإنجاب" data-price="٥٠٠ جنيه" onclick="selectService(this)">
-        <span class="service-icon">👶</span>
-        <span class="service-name">علاج تأخر الإنجاب</span>
-        <span class="service-price">٥٠٠ جنيه</span>
+        <span class="service-icon">👶</span><span class="service-name">علاج تأخر الإنجاب</span><span class="service-price">٥٠٠ جنيه</span>
       </button>
-      <button class="service-opt" data-svc="استشارة حقن مجهري" data-price="٤٠٠ جنيه" onclick="selectService(this)">
-        <span class="service-icon">🔬</span>
-        <span class="service-name">حقن مجهري ICSI</span>
-        <span class="service-price">٤٠٠ جنيه</span>
+      <button class="service-opt" data-svc="حقن مجهري ICSI" data-price="٤٠٠ جنيه" onclick="selectService(this)">
+        <span class="service-icon">🔬</span><span class="service-name">حقن مجهري ICSI</span><span class="service-price">٤٠٠ جنيه</span>
       </button>
     </div>
-
-    <button class="btn-primary" id="btn1" disabled onclick="goStep(2)">التالي ←</button>
+    <button class="btn-primary" id="btn1" disabled onclick="goStep(2)">التالي →</button>
   </div>
 
-  <!-- ── STEP 2: Date + Time ── -->
+  <!-- STEP 2 -->
   <div id="step2" class="step-view" hidden>
-    <div class="section-title">اختار الموعد</div>
+    <div class="section-title">اختاري الموعد</div>
     <div class="section-sub">المواعيد المتاحة للأسبوع الجاي</div>
-
     <div class="card">
-      <div class="card-title">
-        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 3h-1V1h-2v2H8V1H6v2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V8h14v11zM7 10h5v5H7z"/></svg>
-        التاريخ
-      </div>
+      <div class="card-title"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 3h-1V1h-2v2H8V1H6v2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V8h14v11zM7 10h5v5H7z"/></svg>التاريخ</div>
       <div class="date-strip" id="dateStrip"></div>
     </div>
-
     <div class="card" id="timeCard" hidden>
-      <div class="card-title">
-        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67V7z"/></svg>
-        الوقت المتاح
-      </div>
+      <div class="card-title"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67V7z"/></svg>الوقت المتاح</div>
       <div class="time-grid" id="timeGrid"></div>
     </div>
-
-    <button class="btn-primary" id="btn2" disabled onclick="goStep(3)">التالي ←</button>
+    <button class="btn-primary" id="btn2" disabled onclick="goStep(3)">التالي →</button>
     <button class="btn-back" onclick="goStep(1)">→ رجوع</button>
   </div>
 
-  <!-- ── STEP 3: Patient info ── -->
+  <!-- STEP 3 -->
   <div id="step3" class="step-view" hidden>
     <div class="section-title">بياناتك</div>
     <div class="section-sub">عشان نأكدلك الموعد</div>
-
     <div class="summary-strip" id="summaryStrip"></div>
-
     <div class="card">
-      <div class="form-row">
-        <label class="form-label" for="patName">الاسم الكامل</label>
-        <input id="patName" class="form-input" type="text" placeholder="مثال: أحمد محمد علي" oninput="checkForm3()">
-      </div>
-      <div class="form-row">
-        <label class="form-label" for="patPhone">رقم الموبايل</label>
-        <input id="patPhone" class="form-input" type="tel" placeholder="01xxxxxxxxx" oninput="checkForm3()">
-        <div class="form-hint">هيوصلك تأكيد على الواتساب</div>
-      </div>
-      <div class="form-row">
-        <label class="form-label" for="patNotes">ملاحظات (اختياري)</label>
-        <input id="patNotes" class="form-input" type="text" placeholder="أي تفاصيل إضافية...">
-      </div>
+      <div class="form-row"><label class="form-label" for="patName">الاسم الكامل</label><input id="patName" class="form-input" type="text" placeholder="مثال: سارة أحمد علي" oninput="checkForm3()"></div>
+      <div class="form-row"><label class="form-label" for="patPhone">رقم الموبايل</label><input id="patPhone" class="form-input" type="tel" placeholder="01xxxxxxxxx" oninput="checkForm3()"><div class="form-hint">هيوصلك تأكيد على الواتساب 💬</div></div>
+      <div class="form-row"><label class="form-label" for="patNotes">ملاحظات (اختياري)</label><input id="patNotes" class="form-input" type="text" placeholder="أي تفاصيل إضافية..."></div>
     </div>
-
     <button class="btn-primary" id="btn3" disabled onclick="confirmBooking()">تأكيد الحجز ✓</button>
     <button class="btn-back" onclick="goStep(2)">→ رجوع</button>
   </div>
 
-  <!-- ── STEP 4: Confirmation ── -->
+  <!-- STEP 4: CONFIRMATION -->
   <div id="step4" class="step-view" hidden>
     <div class="confirm-screen">
-      <div class="confirm-icon">
-        <svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
-      </div>
+      <div class="confirm-icon"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg></div>
       <div class="confirm-title">تم حجز موعدك! 🎉</div>
-      <div class="confirm-sub">هيوصلك تأكيد على واتساب</div>
-
+      <div class="confirm-sub">شكراً يا <span id="confName">سارة</span> — هيوصلك تأكيد دلوقتي</div>
       <div class="confirm-ref" id="confRef">ب-٠٠١</div>
+      <div class="summary-strip" id="confSummary" style="text-align:right;width:100%;"></div>
 
-      <div class="summary-strip confirm-details" id="confSummary"></div>
-
-      <div class="divider"></div>
-
-      <div class="card" style="text-align: right;">
-        <div class="card-title">
-          <span>📍</span> عنوان العيادة
+      <!-- WhatsApp Preview -->
+      <div class="wa-preview">
+        <div class="wa-header">
+          <div class="wa-header-icon"><svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M11.998 2C6.473 2 2 6.473 2 11.998c0 1.761.457 3.413 1.253 4.853L2 22l5.274-1.231c1.388.757 2.981 1.191 4.724 1.191C17.523 21.96 22 17.487 22 11.962 22 6.436 17.523 2 11.998 2z"/></svg></div>
+          <div class="wa-header-info">
+            <div class="wa-header-name">عيادة د. محمود سليمان 🏥</div>
+            <div class="wa-header-status">واتساب بزنس • متصل</div>
+          </div>
         </div>
-        <div style="font-size:14px; font-weight:600;">عيادة د. محمود أحمد سليمان</div>
-        <div style="font-size:13px; color:var(--muted); margin-top:4px;">للاستفسار عن العنوان التفصيلي تواصل واتساب</div>
-        <div style="margin-top:10px; display:flex; gap:8px;">
-          <div style="flex:1; background:var(--gold-l); border:1px solid var(--gold); border-radius:10px; padding:10px; text-align:center;">
-            <div style="font-size:11px; color:var(--muted);">فيسبوك</div>
-            <div style="font-size:12px; font-weight:700; color:var(--primary);">mahmoud.a.soliman.399</div>
+        <div class="wa-body">
+          <div class="wa-bubble">
+            <div class="wa-bubble-text">
+              <span class="hi">أهلاً <span id="wa-name">سارة</span>! ✨</span><br><br>
+              ✅ <strong>تم تأكيد موعدك</strong><br>
+              📅 <span id="wa-date">-</span><br>
+              🕙 <span id="wa-time">-</span><br>
+              💊 <span id="wa-svc">-</span><br><br>
+              🔖 رقم الحجز: <span id="wa-ref">ب-٠٠١</span><br><br>
+              في أي استفسار كلمينا هنا 💚
+            </div>
+            <div class="wa-bubble-time" id="wa-sent-time">الآن • ✓✓</div>
           </div>
         </div>
       </div>
 
-      <button class="btn-primary" style="background:var(--gold);" onclick="resetDemo()">🔄 احجز موعد تاني</button>
+      <button class="btn-primary" style="background:var(--gold-btn);color:#1a1200;margin-top:16px;" onclick="resetDemo()">🔄 احجزي موعد تاني</button>
     </div>
   </div>
 
-</div><!-- /wizard -->
-</div><!-- /page inner -->
-</div><!-- /page -->
+</div><!-- /booking-wrap -->
+</div><!-- /viewBooking -->
+
+<!-- ═══════════ VIEW 3: DASHBOARD ═══════════ -->
+<div class="view" id="viewDashboard" hidden>
+<div class="dash-wrap">
+
+  <div class="dash-greeting">
+    <div class="dash-greeting-sub">صباح الخير 👋</div>
+    <div class="dash-greeting-name">دكتور محمود!</div>
+    <div class="dash-greeting-date">الأحد، ٨ ديسمبر ٢٠٢٤</div>
+  </div>
+
+  <div class="dash-stats">
+    <div class="dash-stat">
+      <div class="dash-stat-icon">📅</div>
+      <div class="dash-stat-num stat-green" id="dc1">٠</div>
+      <div class="dash-stat-lbl">مواعيد اليوم</div>
+    </div>
+    <div class="dash-stat">
+      <div class="dash-stat-icon">💰</div>
+      <div class="dash-stat-num stat-gold" id="dc2">٠</div>
+      <div class="dash-stat-lbl">إيرادات اليوم (جنيه)</div>
+    </div>
+    <div class="dash-stat">
+      <div class="dash-stat-icon">📊</div>
+      <div class="dash-stat-num stat-blue" id="dc3">٠</div>
+      <div class="dash-stat-lbl">مواعيد الأسبوع</div>
+    </div>
+    <div class="dash-stat">
+      <div class="dash-stat-icon">⭐</div>
+      <div class="dash-stat-num stat-gold">٤.٩</div>
+      <div class="dash-stat-lbl">متوسط التقييم</div>
+    </div>
+  </div>
+
+  <div class="appt-list">
+    <div class="appt-list-header">
+      <div class="appt-list-title">مواعيد اليوم</div>
+      <div class="appt-list-badge">٨ مواعيد</div>
+    </div>
+    <div class="appt-item"><div class="appt-time-col">٩:٠٠</div><div class="appt-dot dot-done"></div><div class="appt-info"><div class="appt-name">سارة محمود أحمد</div><div class="appt-type">كشف نساء وتوليد</div></div><span class="appt-status status-done">✓ أكتملت</span></div>
+    <div class="appt-item"><div class="appt-time-col">٩:٣٠</div><div class="appt-dot dot-done"></div><div class="appt-info"><div class="appt-name">نهال عبد الله</div><div class="appt-type">متابعة حمل شهر ٧</div></div><span class="appt-status status-done">✓ أكتملت</span></div>
+    <div class="appt-item"><div class="appt-time-col">١٠:٣٠</div><div class="appt-dot dot-active"></div><div class="appt-info"><div class="appt-name">رانيا إبراهيم حسن</div><div class="appt-type">علاج تأخر الإنجاب</div></div><span class="appt-status status-active">● جارية</span></div>
+    <div class="appt-item"><div class="appt-time-col">١١:٠٠</div><div class="appt-dot dot-upcoming"></div><div class="appt-info"><div class="appt-name">دنيا محمد السيد</div><div class="appt-type">حقن مجهري ICSI</div></div><span class="appt-status status-upcoming">قادمة</span></div>
+    <div class="appt-item"><div class="appt-time-col">١١:٣٠</div><div class="appt-dot dot-upcoming"></div><div class="appt-info"><div class="appt-name">أميرة حسن علي</div><div class="appt-type">متابعة حمل</div></div><span class="appt-status status-upcoming">قادمة</span></div>
+    <div class="appt-item"><div class="appt-time-col">٤:٠٠م</div><div class="appt-dot dot-upcoming"></div><div class="appt-info"><div class="appt-name">فاطمة عمر محمد</div><div class="appt-type">كشف نساء وتوليد</div></div><span class="appt-status status-upcoming">قادمة</span></div>
+    <div class="appt-item"><div class="appt-time-col">٤:٣٠م</div><div class="appt-dot dot-upcoming"></div><div class="appt-info"><div class="appt-name">هبة محمود علي</div><div class="appt-type">متابعة حمل</div></div><span class="appt-status status-upcoming">قادمة</span></div>
+    <div class="appt-item"><div class="appt-time-col">٥:٠٠م</div><div class="appt-dot dot-upcoming"></div><div class="appt-info"><div class="appt-name">منى سعد إبراهيم</div><div class="appt-type">كشف نساء وتوليد</div></div><span class="appt-status status-upcoming">قادمة</span></div>
+  </div>
+
+  <!-- WhatsApp notification -->
+  <div class="notif-card">
+    <div class="notif-icon"><svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 2C6.473 2 2 6.473 2 12c0 1.761.457 3.413 1.253 4.853L2 22l5.274-1.231C8.662 21.517 10.255 21.96 12 21.96 17.527 21.96 22 17.487 22 11.962 22 6.436 17.527 2 12 2z"/></svg></div>
+    <div class="notif-content">
+      <div class="notif-title">آخر رسالة واتساب أُرسلت</div>
+      <div class="notif-text">تم إرسال تأكيد الموعد تلقائياً لـ هبة محمود — ٤:٣٠م كشف متابعة حمل</div>
+      <div class="notif-time">منذ ٣٢ دقيقة • <span style="color:var(--success);font-weight:700;">✓✓ تم الاستلام</span></div>
+    </div>
+    <div class="notif-new">جديد</div>
+  </div>
+
+</div><!-- /dash-wrap -->
+</div><!-- /viewDashboard -->
 
 <script>
-// ── State ──
-var state = { svc: null, svcPrice: null, date: null, time: null, step: 1 };
+// ── Arabic numerals ──
+function toAr(n){return String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);}
 
-// ── Arabic numerals helper ──
-function toAr(n) {
-  return String(n).replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[d]);
+// ── State ──
+var state={svc:null,svcPrice:null,date:null,time:null,dateLabel:null,step:1};
+
+// ── View switcher ──
+function showView(id){
+  ['viewIntro','viewBooking','viewDashboard'].forEach(v=>{
+    document.getElementById(v).hidden=(v!==id);
+  });
+  var back=document.getElementById('topbarBack');
+  back.style.display=(id==='viewIntro')?'none':'block';
+}
+function goIntro(){showView('viewIntro');}
+function goBooking(){
+  showView('viewBooking');
+  buildDates();
+}
+function goDashboard(){
+  showView('viewDashboard');
+  animateDashCounters();
 }
 
-// ── Dates ──
-var DAYS_AR = ['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
-var MONTHS_AR = ['يناير','فبراير','مارس','إبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
-var OFF_DAYS = [5]; // Friday off
+// ── Intro counters ──
+function animateCounter(elId,target,suffix,duration){
+  var el=document.getElementById(elId);
+  var start=performance.now();
+  var update=function(t){
+    var p=Math.min((t-start)/duration,1);
+    var e=1-Math.pow(1-p,3);
+    var val=Math.floor(e*target);
+    el.textContent=toAr(val)+(suffix||'');
+    if(p<1)requestAnimationFrame(update);
+    else el.textContent=toAr(target)+(suffix||'');
+  };
+  requestAnimationFrame(update);
+}
+(function(){
+  setTimeout(function(){
+    animateCounter('cnt1',1200,'+',1800);
+    animateCounter('cnt2',500,'+',1600);
+    animateCounter('cnt3',10,'+',1200);
+  },600);
+})();
 
-function buildDates() {
-  var strip = document.getElementById('dateStrip');
-  strip.innerHTML = '';
-  var d = new Date(); d.setHours(0,0,0,0);
-  var added = 0, skip = 0;
-  while (added < 7) {
+// ── Dashboard counters ──
+function animateDashCounters(){
+  animateCounter('dc1',8,'',800);
+  animateCounter('dc2',7500,'',1200);
+  animateCounter('dc3',42,'',1000);
+}
+
+// ── Booking helpers ──
+var DAYS_AR=['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
+var MONTHS_AR=['يناير','فبراير','مارس','إبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+var SLOTS=['٩:٠٠ص','٩:٣٠ص','١٠:٠٠ص','١٠:٣٠ص','١١:٠٠ص','١١:٣٠ص','١٢:٠٠م','١٢:٣٠م','٤:٠٠م','٤:٣٠م','٥:٠٠م','٥:٣٠م'];
+var TAKEN=[0,2,5,8];
+
+function buildDates(){
+  var strip=document.getElementById('dateStrip');
+  strip.innerHTML='';
+  var d=new Date();d.setHours(0,0,0,0);
+  var added=0,skip=0;
+  while(added<7){
     skip++;
-    var nd = new Date(d); nd.setDate(d.getDate() + skip);
-    if (OFF_DAYS.includes(nd.getDay())) continue;
-    var btn = document.createElement('button');
-    btn.className = 'date-opt';
-    btn.dataset.date = nd.toISOString().split('T')[0];
-    btn.dataset.label = DAYS_AR[nd.getDay()] + ' ' + toAr(nd.getDate()) + ' ' + MONTHS_AR[nd.getMonth()];
-    btn.innerHTML = '<span class="date-day">' + DAYS_AR[nd.getDay()].slice(0,3) + '</span>' +
-                    '<span class="date-num">' + toAr(nd.getDate()) + '</span>' +
-                    '<span class="date-mon">' + MONTHS_AR[nd.getMonth()].slice(0,3) + '</span>';
-    btn.onclick = function() { selectDate(this); };
+    var nd=new Date(d);nd.setDate(d.getDate()+skip);
+    if(nd.getDay()===5)continue;
+    var btn=document.createElement('button');
+    btn.className='date-opt';
+    btn.dataset.date=nd.toISOString().split('T')[0];
+    btn.dataset.label=DAYS_AR[nd.getDay()]+' '+toAr(nd.getDate())+' '+MONTHS_AR[nd.getMonth()];
+    btn.innerHTML='<span class="date-day">'+DAYS_AR[nd.getDay()].slice(0,3)+'</span><span class="date-num">'+toAr(nd.getDate())+'</span><span class="date-mon">'+MONTHS_AR[nd.getMonth()].slice(0,3)+'</span>';
+    btn.onclick=function(){selectDate(this);};
     strip.appendChild(btn);
     added++;
   }
 }
 
-// Times per day pattern
-var SLOTS = ['٩:٠٠ص','٩:٣٠ص','١٠:٠٠ص','١٠:٣٠ص','١١:٠٠ص','١١:٣٠ص','١٢:٠٠م','١٢:٣٠م','٤:٠٠م','٤:٣٠م','٥:٠٠م','٥:٣٠م','٦:٠٠م','٦:٣٠م','٧:٠٠م'];
-var TAKEN_PATTERN = [0,2,5,8,11]; // indices taken
-
-function buildTimes(dateKey) {
-  var grid = document.getElementById('timeGrid');
-  // deterministic "taken" based on date hash
-  var hash = dateKey.split('-').reduce(function(a,b){return a+parseInt(b,10);},0);
-  grid.innerHTML = '';
-  SLOTS.forEach(function(t, i) {
-    var taken = TAKEN_PATTERN.includes((i + hash) % SLOTS.length);
-    var btn = document.createElement('button');
-    btn.className = 'time-opt' + (taken ? ' taken' : '');
-    btn.dataset.time = t;
-    btn.innerHTML = t + '<span class="time-badge">' + (taken ? 'محجوز' : 'متاح') + '</span>';
-    if (!taken) btn.onclick = function() { selectTime(this); };
-    grid.appendChild(btn);
-  });
-  document.getElementById('timeCard').hidden = false;
-}
-
-// ── Selection handlers ──
-function selectService(el) {
-  document.querySelectorAll('.service-opt').forEach(function(b){b.classList.remove('selected');});
+function selectDate(el){
+  document.querySelectorAll('.date-opt').forEach(b=>b.classList.remove('selected'));
   el.classList.add('selected');
-  state.svc = el.dataset.svc;
-  state.svcPrice = el.dataset.price;
-  document.getElementById('btn1').disabled = false;
-}
-
-function selectDate(el) {
-  document.querySelectorAll('.date-opt').forEach(function(b){b.classList.remove('selected');});
-  el.classList.add('selected');
-  state.date = el.dataset.label;
-  state.time = null;
-  document.querySelectorAll('.time-opt').forEach(function(b){b.classList.remove('selected');});
-  document.getElementById('btn2').disabled = true;
+  state.date=el.dataset.date;state.dateLabel=el.dataset.label;
+  state.time=null;
+  document.querySelectorAll('.time-opt').forEach(b=>b.classList.remove('selected'));
+  document.getElementById('btn2').disabled=true;
   buildTimes(el.dataset.date);
 }
 
-function selectTime(el) {
-  if (el.classList.contains('taken')) return;
-  document.querySelectorAll('.time-opt').forEach(function(b){b.classList.remove('selected');});
+function buildTimes(dk){
+  var grid=document.getElementById('timeGrid');
+  var hash=dk.split('-').reduce((a,b)=>a+parseInt(b,10),0);
+  grid.innerHTML='';
+  SLOTS.forEach(function(t,i){
+    var taken=TAKEN.includes((i+hash)%SLOTS.length);
+    var btn=document.createElement('button');
+    btn.className='time-opt'+(taken?' taken':'');
+    btn.dataset.time=t;
+    btn.innerHTML=t+'<span class="time-badge">'+(taken?'محجوز':'متاح')+'</span>';
+    if(!taken)btn.onclick=function(){selectTime(this);};
+    grid.appendChild(btn);
+  });
+  document.getElementById('timeCard').hidden=false;
+}
+
+function selectTime(el){
+  if(el.classList.contains('taken'))return;
+  document.querySelectorAll('.time-opt').forEach(b=>b.classList.remove('selected'));
   el.classList.add('selected');
-  state.time = el.dataset.time;
-  document.getElementById('btn2').disabled = false;
+  state.time=el.dataset.time;
+  document.getElementById('btn2').disabled=false;
 }
 
-// ── Form validation ──
-function checkForm3() {
-  var n = document.getElementById('patName').value.trim();
-  var p = document.getElementById('patPhone').value.trim();
-  document.getElementById('btn3').disabled = !(n.length >= 2 && p.length >= 10);
+function selectService(el){
+  document.querySelectorAll('.service-opt').forEach(b=>b.classList.remove('selected'));
+  el.classList.add('selected');
+  state.svc=el.dataset.svc;state.svcPrice=el.dataset.price;
+  document.getElementById('btn1').disabled=false;
 }
 
-// ── Summary strip builder ──
-function buildSummary(container) {
-  container.innerHTML =
-    '<div class="sum-row"><span class="sum-label">الخدمة</span><span class="sum-value">' + state.svc + '</span></div>' +
-    '<div class="sum-row"><span class="sum-label">التاريخ</span><span class="sum-value">' + state.date + '</span></div>' +
-    '<div class="sum-row"><span class="sum-label">الوقت</span><span class="sum-value">' + state.time + '</span></div>' +
-    '<div class="sum-row"><span class="sum-label">الرسوم</span><span class="sum-value">' + state.svcPrice + '</span></div>';
+function checkForm3(){
+  var n=document.getElementById('patName').value.trim();
+  var p=document.getElementById('patPhone').value.trim();
+  document.getElementById('btn3').disabled=!(n.length>=2&&p.length>=10);
 }
 
-// ── Step navigation ──
-var STEP_LABELS = ['', 'الخطوة ١ من ٤', 'الخطوة ٢ من ٤', 'الخطوة ٣ من ٤', 'تم التأكيد!'];
-var STEP_PCTS   = ['', '25%', '50%', '75%', '100%'];
-var STEP_PCTS_AR= ['', '٢٥٪', '٥٠٪', '٧٥٪', '١٠٠٪'];
+function buildSummary(c){
+  c.innerHTML='<div class="sum-row"><span class="sum-label">الخدمة</span><span class="sum-value">'+state.svc+'</span></div>'+
+    '<div class="sum-row"><span class="sum-label">التاريخ</span><span class="sum-value">'+state.dateLabel+'</span></div>'+
+    '<div class="sum-row"><span class="sum-label">الوقت</span><span class="sum-value">'+state.time+'</span></div>'+
+    '<div class="sum-row"><span class="sum-label">الرسوم</span><span class="sum-value">'+state.svcPrice+'</span></div>';
+}
 
-function goStep(n) {
-  document.getElementById('step' + state.step).hidden = true;
-  document.getElementById('step' + n).hidden = false;
-  document.getElementById('step' + n).classList.remove('step-view');
-  void document.getElementById('step' + n).offsetWidth;
-  document.getElementById('step' + n).classList.add('step-view');
+var STEP_LABELS=['','الخطوة ١ من ٤','الخطوة ٢ من ٤','الخطوة ٣ من ٤','تم التأكيد!'];
+var STEP_PCTS=['','25%','50%','75%','100%'];
+var STEP_PCTS_AR=['','٢٥٪','٥٠٪','٧٥٪','١٠٠٪'];
 
-  // dots
-  for (var i = 1; i <= 4; i++) {
-    var dot = document.getElementById('dot' + i);
+function goStep(n){
+  document.getElementById('step'+state.step).hidden=true;
+  var next=document.getElementById('step'+n);
+  next.hidden=false;
+  next.classList.remove('step-view');void next.offsetWidth;next.classList.add('step-view');
+  for(var i=1;i<=4;i++){
+    var dot=document.getElementById('dot'+i);
     dot.classList.remove('active','done');
-    if (i < n) dot.classList.add('done');
-    if (i === n) dot.classList.add('active');
+    if(i<n)dot.classList.add('done');
+    if(i===n)dot.classList.add('active');
   }
-
-  // progress
-  document.getElementById('stepLabel').textContent = STEP_LABELS[n];
-  document.getElementById('stepPct').textContent   = STEP_PCTS_AR[n];
-  document.getElementById('progressFill').style.width = STEP_PCTS[n];
-
-  if (n === 2) buildDates();
-  if (n === 3) buildSummary(document.getElementById('summaryStrip'));
-
-  state.step = n;
-  window.scrollTo({top: 0, behavior: 'smooth'});
+  document.getElementById('stepLabel').textContent=STEP_LABELS[n];
+  document.getElementById('stepPct').textContent=STEP_PCTS_AR[n];
+  document.getElementById('progressFill').style.width=STEP_PCTS[n];
+  if(n===3)buildSummary(document.getElementById('summaryStrip'));
+  state.step=n;
+  window.scrollTo({top:0,behavior:'smooth'});
 }
 
-// ── Confirm ──
-function confirmBooking() {
-  var ref = 'ب-' + toAr(Math.floor(100 + Math.random() * 900));
-  document.getElementById('confRef').textContent = ref;
+function confirmBooking(){
+  var name=document.getElementById('patName').value.trim();
+  var phone=document.getElementById('patPhone').value.trim();
+  var ref='ب-'+toAr(Math.floor(100+Math.random()*900));
+  document.getElementById('confRef').textContent=ref;
+  document.getElementById('confName').textContent=name.split(' ')[0];
   buildSummary(document.getElementById('confSummary'));
-
-  var cs = document.getElementById('confSummary');
-  var name = document.getElementById('patName').value;
-  var phone = document.getElementById('patPhone').value;
-  cs.innerHTML += '<div class="sum-row"><span class="sum-label">الاسم</span><span class="sum-value">' + name + '</span></div>' +
-                  '<div class="sum-row"><span class="sum-label">الموبايل</span><span class="sum-value">' + phone + '</span></div>';
-
+  var cs=document.getElementById('confSummary');
+  cs.innerHTML+='<div class="sum-row"><span class="sum-label">الاسم</span><span class="sum-value">'+name+'</span></div>'+
+    '<div class="sum-row"><span class="sum-label">الموبايل</span><span class="sum-value">'+phone+'</span></div>';
+  // Fill WhatsApp preview
+  document.getElementById('wa-name').textContent=name.split(' ')[0];
+  document.getElementById('wa-date').textContent=state.dateLabel;
+  document.getElementById('wa-time').textContent=state.time;
+  document.getElementById('wa-svc').textContent=state.svc;
+  document.getElementById('wa-ref').textContent=ref;
+  var now=new Date();
+  document.getElementById('wa-sent-time').textContent=
+    toAr(now.getHours())+':'+toAr(String(now.getMinutes()).padStart(2,'0'))+' • ✓✓';
   goStep(4);
+  // Show push notification
+  setTimeout(function(){showPushNotif(name,state.time);},1200);
 }
 
-// ── Reset ──
-function resetDemo() {
-  state = { svc: null, svcPrice: null, date: null, time: null, step: 4 };
-  document.getElementById('patName').value = '';
-  document.getElementById('patPhone').value = '';
-  document.getElementById('patNotes').value = '';
-  document.getElementById('btn1').disabled = true;
-  document.getElementById('btn2').disabled = true;
-  document.getElementById('btn3').disabled = true;
-  document.querySelectorAll('.service-opt,.date-opt,.time-opt').forEach(function(b){b.classList.remove('selected');});
-  document.getElementById('timeCard').hidden = true;
+function showPushNotif(name,time){
+  var el=document.createElement('div');
+  el.className='push-notif';
+  el.innerHTML='<div class="push-notif-icon"><svg viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 2C6.473 2 2 6.473 2 12c0 1.761.457 3.413 1.253 4.853L2 22l5.274-1.231C8.662 21.517 10.255 21.96 12 21.96 17.527 21.96 22 17.487 22 11.962 22 6.436 17.527 2 12 2z"/></svg></div>'+
+    '<div class="push-notif-text"><div class="push-notif-title">📅 موعد جديد تم حجزه!</div><div class="push-notif-sub">'+name.split(' ')[0]+' — '+time+' — '+state.svc+'</div></div>'+
+    '<div class="push-notif-time">الآن</div>';
+  document.body.appendChild(el);
+  setTimeout(function(){if(el.parentNode)el.parentNode.removeChild(el);},4500);
+}
+
+function resetDemo(){
+  state={svc:null,svcPrice:null,date:null,time:null,dateLabel:null,step:4};
+  document.getElementById('patName').value='';
+  document.getElementById('patPhone').value='';
+  document.getElementById('patNotes').value='';
+  document.getElementById('btn1').disabled=true;
+  document.getElementById('btn2').disabled=true;
+  document.getElementById('btn3').disabled=true;
+  document.querySelectorAll('.service-opt,.date-opt,.time-opt').forEach(b=>b.classList.remove('selected'));
+  document.getElementById('timeCard').hidden=true;
   goStep(1);
 }
-
-// Init
-buildDates();
 </script>
