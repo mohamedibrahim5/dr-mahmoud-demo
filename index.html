@@ -64,7 +64,8 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .topbar-back{background:rgba(255,255,255,.18);border:none;color:white;border-radius:8px;padding:5px 10px;font-family:inherit;font-size:12px;font-weight:600;cursor:pointer;display:none;}
 
 /* ── Views ── */
-.view{flex:1;display:flex;flex-direction:column;animation:fadeIn .35s ease both;}
+.view{display:flex;flex-direction:column;animation:fadeIn .35s ease both;}
+#viewBooking,#viewDashboard{flex:1;}
 @keyframes fadeIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
 [hidden]{display:none!important;}
 
@@ -411,6 +412,35 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
       <div class="feat-title">لوحة تحكم لايف</div>
       <div class="feat-sub">مواعيدك في إيدك دايماً</div>
     </div>
+  </div>
+
+
+  <!-- Reviews -->
+  <div style="margin-top:8px;margin-bottom:4px;">
+    <div style="font-size:13px;font-weight:700;color:var(--muted);margin-bottom:10px;text-align:center;">ماذا يقول المرضى؟</div>
+    <div style="display:flex;flex-direction:column;gap:9px;">
+      <div style="background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:13px 15px;box-shadow:var(--shadow);">
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:7px;">
+          <div style="width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,#1A5C48,#2A8C6A);display:grid;place-items:center;color:white;font-size:14px;font-weight:800;flex-shrink:0;">س</div>
+          <div><div style="font-size:13px;font-weight:700;">سارة محمود</div><div style="color:#F59E0B;font-size:12px;">⭐⭐⭐⭐⭐</div></div>
+        </div>
+        <div style="font-size:13px;color:var(--muted);line-height:1.6;">"الدكتور محمود من أحسن دكاترة النساء — متعاون جداً وشرح لي كل حاجة بالتفصيل. وحجز الموعد عبر التطبيق كان سهل جداً! 💚"</div>
+      </div>
+      <div style="background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:13px 15px;box-shadow:var(--shadow);">
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:7px;">
+          <div style="width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,#B8921C,#C9A227);display:grid;place-items:center;color:white;font-size:14px;font-weight:800;flex-shrink:0;">ن</div>
+          <div><div style="font-size:13px;font-weight:700;">نهال عبد الله</div><div style="color:#F59E0B;font-size:12px;">⭐⭐⭐⭐⭐</div></div>
+        </div>
+        <div style="font-size:13px;color:var(--muted);line-height:1.6;">"بعد ما اتعالجت منه من تأخر الإنجاب — الحمد لله معاي طفل دلوقتي. شكراً دكتور محمود! 🤰"</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer CTA -->
+  <div style="margin-top:16px;margin-bottom:24px;text-align:center;padding:20px 16px;background:linear-gradient(135deg,var(--primary),var(--primary-d));border-radius:16px;color:white;">
+    <div style="font-size:15px;font-weight:800;margin-bottom:5px;">جاهزة تحجزي موعدك؟</div>
+    <div style="font-size:12px;color:rgba(255,255,255,.75);margin-bottom:14px;">أكثر من ١٢٠٠ مريضة وثقت باختيارها</div>
+    <button onclick="goBooking()" style="background:var(--gold-btn);color:#1a1200;border:none;border-radius:11px;padding:12px 28px;font-family:inherit;font-size:14px;font-weight:800;cursor:pointer;">📅 احجزي دلوقتي</button>
   </div>
 
 </div><!-- /viewIntro -->
