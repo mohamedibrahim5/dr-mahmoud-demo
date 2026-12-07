@@ -30,7 +30,7 @@
   color-scheme:dark;
 }
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
-html,body{height:100%;overflow:hidden;}
+html{height:100%;}body{height:100dvh;overflow:hidden;}
 body{font-family:'Cairo',system-ui,sans-serif;background:var(--bg);color:var(--fg);direction:rtl;font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased;display:flex;flex-direction:column;}
 .topbar{flex-shrink:0;height:calc(var(--top-h) + env(safe-area-inset-top,0px));background:var(--pri);display:flex;align-items:center;gap:10px;padding:env(safe-area-inset-top,0px) max(16px,env(safe-area-inset-right,0px)) 0 max(16px,env(safe-area-inset-left,0px));}
 .tb-av{width:34px;height:34px;border-radius:50%;border:2px solid rgba(255,255,255,.4);overflow:hidden;flex-shrink:0;}
@@ -233,6 +233,18 @@ body{font-family:'Cairo',system-ui,sans-serif;background:var(--bg);color:var(--f
         <div style="width:36px;height:36px;border-radius:10px;background:var(--pri-l);display:grid;place-items:center;font-size:17px;flex-shrink:0;">📞</div>
         <div style="flex:1;"><div style="font-size:13px;font-weight:700;">للاستفسار والمواعيد</div><div style="font-size:11px;color:var(--muted);">01000000000</div></div>
         <button onclick="switchTab('book')" style="background:var(--pri);color:white;border:none;border-radius:9px;padding:7px 13px;font-family:inherit;font-size:12px;font-weight:700;cursor:pointer;">احجزي الآن</button>
+      </div>
+    </div>
+    <div style="flex:1;min-height:120px;max-height:260px;background:linear-gradient(160deg,var(--pri),var(--pri-d));border-radius:18px;padding:20px 16px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden;">
+      <div style="position:absolute;top:-30px;left:-30px;width:140px;height:140px;border-radius:50%;background:rgba(255,255,255,.07);pointer-events:none;"></div>
+      <div>
+        <div style="font-size:30px;margin-bottom:7px;">🏥</div>
+        <div style="color:white;font-size:15px;font-weight:900;line-height:1.3;">عيادة د. محمود سليمان</div>
+        <div style="color:rgba(255,255,255,.65);font-size:11px;margin-top:3px;">أخصائي نساء وتوليد • علاج تأخر الإنجاب</div>
+      </div>
+      <div>
+        <div style="color:rgba(255,255,255,.7);font-size:11px;margin-bottom:10px;">٣ خطوات بسيطة وموعدك محجوز ✨</div>
+        <button onclick="switchTab('book')" style="background:white;color:var(--pri);border:none;border-radius:11px;padding:12px;font-family:inherit;font-size:14px;font-weight:800;cursor:pointer;width:100%;box-shadow:0 4px 15px rgba(0,0,0,.2);">📅 احجزي دلوقتي</button>
       </div>
     </div>
   </div>
