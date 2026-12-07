@@ -39,7 +39,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .tb-title{color:white;font-weight:800;font-size:14px;flex:1;text-align:center;}
 .tb-back{display:none;background:rgba(255,255,255,.18);border:none;color:white;border-radius:8px;padding:6px 11px;font-family:inherit;font-size:13px;font-weight:600;cursor:pointer;}
 .main{position:fixed;top:calc(env(safe-area-inset-top,0px) + var(--top-h));bottom:calc(env(safe-area-inset-bottom,0px) + var(--tab-h));left:0;right:0;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;background:var(--bg);}
-.screen{display:none;flex-direction:column;gap:14px;padding:16px max(16px,env(safe-area-inset-right,0px)) 24px max(16px,env(safe-area-inset-left,0px));}
+.screen{display:none;flex-direction:column;gap:14px;padding:16px max(16px,env(safe-area-inset-right,0px)) 24px max(16px,env(safe-area-inset-left,0px));min-height:100%;}
 .screen.on{display:flex;animation:fu .3s ease both;}
 @keyframes fu{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 .bottom-tabs{position:fixed;bottom:0;left:0;right:0;z-index:40;height:calc(var(--tab-h) + env(safe-area-inset-bottom,0px));background:var(--surface);border-top:1px solid var(--border);display:flex;align-items:flex-start;padding-bottom:env(safe-area-inset-bottom,0px);box-shadow:0 -4px 20px rgba(0,0,0,.08);}
@@ -220,6 +220,22 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
     <div class="sec-head">ماذا يقول مرضانا؟</div>
     <div class="rev-card"><div class="rev-hdr"><div class="rev-av" style="background:linear-gradient(135deg,#1A5C48,#2A8C6A);">س</div><div><div class="rev-nm">سارة محمود</div><div class="rev-st">⭐⭐⭐⭐⭐</div></div></div><div class="rev-tx">"الدكتور محمود من أحسن دكاترة النساء — متعاون جداً وحجز الموعد عبر التطبيق كان سهل! 💚"</div></div>
     <div class="rev-card"><div class="rev-hdr"><div class="rev-av" style="background:linear-gradient(135deg,#B8921C,#C9A227);">ن</div><div><div class="rev-nm">نهال عبد الله</div><div class="rev-st">⭐⭐⭐⭐⭐</div></div></div><div class="rev-tx">"بعد ما اتعالجت منه من تأخر الإنجاب — الحمد لله معاي طفل دلوقتي 🤰"</div></div>
+    <div class="sec-head">معلومات العيادة</div>
+    <div class="card" style="gap:0;">
+      <div style="display:flex;align-items:center;gap:11px;padding:11px 0;border-bottom:1px solid var(--border);">
+        <div style="width:36px;height:36px;border-radius:10px;background:var(--pri-l);display:grid;place-items:center;font-size:17px;flex-shrink:0;">📍</div>
+        <div><div style="font-size:13px;font-weight:700;">شارع جامعة الدول العربية</div><div style="font-size:11px;color:var(--muted);">المهندسين، الجيزة — الدور الثالث</div></div>
+      </div>
+      <div style="display:flex;align-items:center;gap:11px;padding:11px 0;border-bottom:1px solid var(--border);">
+        <div style="width:36px;height:36px;border-radius:10px;background:var(--pri-l);display:grid;place-items:center;font-size:17px;flex-shrink:0;">⏰</div>
+        <div><div style="font-size:13px;font-weight:700;">السبت — الخميس</div><div style="font-size:11px;color:var(--muted);">٩:٠٠ صباحاً حتى ٧:٠٠ مساءً</div></div>
+      </div>
+      <div style="display:flex;align-items:center;gap:11px;padding:11px 0;">
+        <div style="width:36px;height:36px;border-radius:10px;background:var(--pri-l);display:grid;place-items:center;font-size:17px;flex-shrink:0;">📞</div>
+        <div style="flex:1;"><div style="font-size:13px;font-weight:700;">للاستفسار والمواعيد</div><div style="font-size:11px;color:var(--muted);">01000000000</div></div>
+        <button onclick="switchTab('book')" style="background:var(--pri);color:white;border:none;border-radius:9px;padding:7px 13px;font-family:inherit;font-size:12px;font-weight:700;cursor:pointer;">احجزي الآن</button>
+      </div>
+    </div>
   </div>
 
   <!-- BOOKING -->
