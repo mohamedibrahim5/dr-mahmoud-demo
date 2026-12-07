@@ -26,15 +26,15 @@
   color-scheme: light;
 }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
-  --bg:      #090F0D; --surface: #111A16; --primary: #2A8C6A; --primary-d: #1A5C48;
-  --gold:    #C9A227; --gold-l: #1E1A09; --gold-btn: #C9A227;
-  --fg:      #EDE8DF; --muted: #9A9590; --border: #1E2B25; --shadow: 0 2px 14px rgba(0,0,0,.4);
+  --bg:      #0E1A16; --surface: #172820; --primary: #2A8C6A; --primary-d: #1A5C48;
+  --gold:    #C9A227; --gold-l: #221C07; --gold-btn: #C9A227;
+  --fg:      #EDE8DF; --muted: #A0A89E; --border: #243D2F; --shadow: 0 2px 14px rgba(0,0,0,.5);
   color-scheme: dark;
 }}
 :root[data-theme="dark"] {
-  --bg:#090F0D; --surface:#111A16; --primary:#2A8C6A; --primary-d:#1A5C48;
-  --gold:#C9A227; --gold-l:#1E1A09; --gold-btn:#C9A227;
-  --fg:#EDE8DF; --muted:#9A9590; --border:#1E2B25; --shadow:0 2px 14px rgba(0,0,0,.4);
+  --bg:#0E1A16; --surface:#172820; --primary:#2A8C6A; --primary-d:#1A5C48;
+  --gold:#C9A227; --gold-l:#221C07; --gold-btn:#C9A227;
+  --fg:#EDE8DF; --muted:#A0A89E; --border:#243D2F; --shadow:0 2px 14px rgba(0,0,0,.5);
   color-scheme: dark;
 }
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
@@ -44,7 +44,7 @@ body{
   padding-left:max(16px,env(safe-area-inset-left,0px));
   padding-right:max(16px,env(safe-area-inset-right,0px));
   padding-block:0; -webkit-font-smoothing:antialiased;
-  min-height:100dvh; display:flex; flex-direction:column;
+  display:flex; flex-direction:column;
 }
 
 /* ── Topbar ── */
@@ -437,7 +437,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
   </div>
 
   <!-- Footer CTA -->
-  <div style="margin-top:16px;margin-bottom:24px;text-align:center;padding:20px 16px;background:linear-gradient(135deg,var(--primary),var(--primary-d));border-radius:16px;color:white;">
+  <div style="margin-top:16px;margin-bottom:max(24px,env(safe-area-inset-bottom,24px));text-align:center;padding:20px 16px;background:linear-gradient(135deg,var(--primary),var(--primary-d));border-radius:16px;color:white;">
     <div style="font-size:15px;font-weight:800;margin-bottom:5px;">جاهزة تحجزي موعدك؟</div>
     <div style="font-size:12px;color:rgba(255,255,255,.75);margin-bottom:14px;">أكثر من ١٢٠٠ مريضة وثقت باختيارها</div>
     <button onclick="goBooking()" style="background:var(--gold-btn);color:#1a1200;border:none;border-radius:11px;padding:12px 28px;font-family:inherit;font-size:14px;font-weight:800;cursor:pointer;">📅 احجزي دلوقتي</button>
